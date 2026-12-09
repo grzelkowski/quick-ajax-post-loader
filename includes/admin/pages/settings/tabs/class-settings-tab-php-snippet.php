@@ -82,6 +82,8 @@ class QAPL_Settings_Tab_PHP_Snippet implements QAPL_Settings_Tab_Interface{
             QAPL_Form_Field_Factory::build_override_global_loader_icon_field(),
             //select loader icon
             QAPL_Form_Field_Factory::build_select_loader_icon(),
+            //keep posts visible while loading
+            QAPL_Form_Field_Factory::build_keep_posts_while_loading_field(),
         ]);
     }
     public function register_content(int $tabIndex): void {
@@ -262,6 +264,8 @@ class QAPL_Settings_Tab_PHP_Snippet implements QAPL_Settings_Tab_Interface{
                 ]
             ]);
             $form_tab_function_generator .= $this->settings_page->render_field(QAPL_Constants::LAYOUT_SETTING_SELECT_LOADER_ICON, $field_options);
+            //keep posts visible while loading
+            $form_tab_function_generator .= $this->settings_page->render_field(QAPL_Constants::LAYOUT_SETTING_KEEP_POSTS_WHILE_LOADING);
             $form_tab_function_generator .= '</div>';
             $form_tab_function_generator .= '</div>';
             //Function generation buttons

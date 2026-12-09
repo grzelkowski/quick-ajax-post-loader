@@ -1,5 +1,12 @@
 ## Changelog
 
+### 1.9.4 - 2026-12-09
+- The PHP Snippet Generator now includes the "Keep Posts Visible While Loading" option.
+- Improved the "Keep Posts Visible While Loading" option - the end-of-posts message now also stays in place until the new posts are loaded.
+- The "Keep Posts Visible While Loading" option can now also be set in the shortcode, e.g. `keep_posts_while_loading="1"`.
+- Minor code cleanup and coding standards improvements.
+- Tested and confirmed compatible with WordPress 7.2.
+
 ### 1.9.3 - 2026-10-07
 - Improved the spacing around the sorting control when it is shown on its own line.
 - Improved the filter buttons during searching - the previously selected category stays highlighted when a search cannot be completed.
@@ -342,6 +349,9 @@
 - Initial release.
 
 ## Upgrade Notice
+
+### 1.9.4
+Improves the "Keep Posts Visible While Loading" option, which can now also be set in the shortcode and the PHP Snippet Generator. Tested with WordPress 7.2.
 
 ### 1.9.3
 Adds an option to keep posts visible while new ones load. Fixes loading more posts in some PHP-based grids and backward compatibility for renamed hooks.

@@ -140,6 +140,7 @@ final class QAPL_Enqueue_Handler implements QAPL_Enqueue_Handler_Interface {
                 'loader_icon_default' => QAPL_Constants::LAYOUT_SETTING_SELECT_LOADER_ICON_DEFAULT,
                 'ajax_initial_load' => QAPL_Constants::AJAX_SETTING_AJAX_INITIAL_LOAD,
                 'infinite_scroll' => QAPL_Constants::ATTRIBUTE_AJAX_INFINITE_SCROLL,
+                'keep_posts_while_loading' => QAPL_Constants::ATTRIBUTE_KEEP_POSTS_WHILE_LOADING,
                 'show_end_message' => QAPL_Constants::ATTRIBUTE_SHOW_END_MESSAGE,
                 'quick_ajax_id' => QAPL_Constants::ATTRIBUTE_QUICK_AJAX_ID,
                 'search_option_template' => QAPL_Constants::SEARCH_OPTION_TEMPLATE,

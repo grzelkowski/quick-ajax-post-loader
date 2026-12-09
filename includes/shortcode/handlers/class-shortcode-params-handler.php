@@ -28,6 +28,7 @@ class QAPL_Shortcode_Params_Handler {
             'ajax_initial_load' => '',
             'infinite_scroll' => '',
             'show_end_message' => '',
+            'keep_posts_while_loading' => '',
         );
         //retain only the keys that match the defaults
         $params = array_intersect_key($params, $defaults);
@@ -46,6 +47,9 @@ class QAPL_Shortcode_Params_Handler {
         }
         if (isset($params['show_end_message'])) {
             $params['show_end_message'] = filter_var($params['show_end_message'], FILTER_VALIDATE_BOOLEAN);
+        }
+        if (isset($params['keep_posts_while_loading'])) {
+            $params['keep_posts_while_loading'] = filter_var($params['keep_posts_while_loading'], FILTER_VALIDATE_BOOLEAN);
         }
         if (isset($params['excluded_post_ids'])) {
             $params['excluded_post_ids'] = array_filter(

@@ -24,7 +24,8 @@ final class QAPL_Ajax_Layout_Renderer{
         $query = new WP_Query($query_args);
         $class_container = '';
         $class_inner_container = '';
-        if (isset($layout[QAPL_Constants::ATTRIBUTE_QUICK_AJAX_CSS_STYLE]) && $layout[QAPL_Constants::ATTRIBUTE_QUICK_AJAX_CSS_STYLE] != 0) {
+        // !empty() treats '' as off on every PHP version; '' != 0 is true on PHP 8 only
+        if (!empty($layout[QAPL_Constants::ATTRIBUTE_QUICK_AJAX_CSS_STYLE])) {
             $class_container .= 'quick-ajax-theme';
         }
         if(isset($layout[QAPL_Constants::ATTRIBUTE_GRID_NUM_COLUMNS]) && (!empty($layout[QAPL_Constants::ATTRIBUTE_GRID_NUM_COLUMNS]))){

@@ -3,8 +3,8 @@
 Contributors: grzelkowski
 Tags: ajax, load more, infinite scroll, filter, post grid
 Requires at least: 6.2
-Tested up to: 7.1
-Stable tag: 1.9.3
+Tested up to: 7.2
+Stable tag: 1.9.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -147,6 +147,13 @@ Yes. The plugin follows WordPress internationalization standards and can be tran
 
 == Changelog ==
 
+= 1.9.4 - 2026-12-09 =
+- The PHP Snippet Generator now includes the "Keep Posts Visible While Loading" option.
+- Improved the "Keep Posts Visible While Loading" option - the end-of-posts message now also stays in place until the new posts are loaded.
+- The "Keep Posts Visible While Loading" option can now also be set in the shortcode, e.g. `keep_posts_while_loading="1"`.
+- Minor code cleanup and coding standards improvements.
+- Tested and confirmed compatible with WordPress 7.2.
+
 = 1.9.3 - 2026-10-07 =
 - Improved the spacing around the sorting control when it is shown on its own line.
 - Improved the filter buttons during searching - the previously selected category stays highlighted when a search cannot be completed.
@@ -180,21 +187,12 @@ Yes. The plugin follows WordPress internationalization standards and can be tran
 - Minor code cleanup and coding standards improvements.
 - Minimum required WordPress version raised from 5.6 to 6.2.
 
-= 1.8.14 - 2026-07-20 =
-- Security: hardened capability checks for admin menu access.
-- Security: improved sanitization and validation of form inputs and AJAX parameters.
-- Added an optional setting to remove all plugin data on uninstall (disabled by default).
-- More reliable post loading, filtering, and taxonomy selection thanks to better AJAX error handling.
-- Faster rendering of taxonomy filters with many terms (fewer database queries).
-- Faster front-end page loads - admin-only files are no longer loaded on the site front end.
-- Custom sorting option labels from global settings are now correctly applied on the front end.
-- Improved the Purge Old Data tool with required confirmation and clearer status handling.
-- Minor code cleanup and coding standards improvements.
-- Plugin styles and scripts are now loaded only on pages that actually use Quick Ajax, improving performance across the rest of the site.
-
 For the full changelog of earlier versions, see the CHANGELOG.md file included with the plugin or the [GitHub repository](https://github.com/grzelkowski/quick-ajax-post-loader/blob/main/CHANGELOG.md).
 
 == Upgrade Notice ==
+
+= 1.9.4 =
+Improves the "Keep Posts Visible While Loading" option, which can now also be set in the shortcode and the PHP Snippet Generator. Tested with WordPress 7.2.
 
 = 1.9.3 =
 Adds an option to keep posts visible while new ones load. Fixes loading more posts in some PHP-based grids and backward compatibility for renamed hooks.
@@ -207,9 +205,6 @@ Minor CSS and interface fixes for the filter, sorting, and search controls. Test
 
 = 1.9.0 =
 Adds a search option that lets visitors find posts by phrase directly in the AJAX loader. Requires WordPress 6.2 or newer. Recommended for all users.
-
-= 1.8.14 =
-Security release: hardened capability checks and improved input sanitization. Also improves performance by loading plugin assets only where needed. Update recommended for all users.
 
 == Additional Links ==
 

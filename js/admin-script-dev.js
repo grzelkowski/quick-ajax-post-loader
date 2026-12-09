@@ -390,6 +390,9 @@
             if (inputData.qapl_override_global_loader_icon === 1) {
                 quickAjaxAttributes[qapl_quick_ajax_admin_data.constants.loader_icon] = inputData.qapl_loader_icon;
             }
+            if (inputData.qapl_layout_keep_posts_while_loading === 1) {
+                quickAjaxAttributes[qapl_quick_ajax_admin_data.constants.keep_posts_while_loading] = inputData.qapl_layout_keep_posts_while_loading;
+            }
             if (inputData.qapl_ajax_on_initial_load === 1) {
                 quickAjaxAttributes[qapl_quick_ajax_admin_data.constants.ajax_initial_load] = inputData.qapl_ajax_on_initial_load;
             }

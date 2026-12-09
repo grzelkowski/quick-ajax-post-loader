@@ -162,8 +162,12 @@
                 console.error("Quick Ajax Post Loader: Container or inner container not found:", containerId);
                 return;
             }
-            // remove existing end message if any
-            container.find(".quick-ajax-end-message-container").remove();
+            const keepPosts = Number(attributes[qapl_quick_ajax_data.constants.keep_posts_while_loading]) === 1;
+            // remove existing end message if any - with the posts kept on screen it stays
+            // until the response arrives, so a failed request leaves it in place as well
+            if (!keepPosts) {
+                container.find(".quick-ajax-end-message-container").remove();
+            }
             container.addClass("loading");
             button.addClass("loading");
             //set container height to first item height to prevent layout shift
@@ -175,7 +179,7 @@
             }
             if (button_type === qapl_quick_ajax_data.constants.filter_data_button || button_type === qapl_quick_ajax_data.constants.sort_button || button_type === qapl_quick_ajax_data.constants.search_button) {
                 container.addClass("filter-update");
-                if (Number(attributes[qapl_quick_ajax_data.constants.keep_posts_while_loading]) === 1) {
+                if (keepPosts) {
                     // the current posts stay in place, dimmed, until the new ones arrive,
                     // so a failed request can simply bring them back
                     container_inner.addClass("qapl-updating");
@@ -202,6 +206,8 @@
                             self.qapl_quick_ajax_taxonomy_filter_show_posts(container_inner, button, response.data.output, containerId);
                         }
                         self.qapl_quick_ajax_append_load_more_button(container_inner, response.data.load_more);
+                        // a kept end message is replaced only now, once the response is here
+                        container.find(".quick-ajax-end-message-container").remove();
                         self.qapl_quick_ajax_append_end_message(container, response.data.show_end_message);
                     } else {
                         const errorMessage = response && response.data && response.data.message ? response.data.message : "Unexpected response";

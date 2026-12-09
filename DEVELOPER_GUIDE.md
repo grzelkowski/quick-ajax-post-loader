@@ -171,6 +171,7 @@ Customize how posts are displayed:
 - **Add class to post container** - Add custom CSS classes to the post container for styling flexibility.
 - **Custom Load More Post Quantity** - Set how many posts load each time the **"Load More"** button is clicked.
 - **Override Global Loader Icon** - Customize the loading animation icon displayed during AJAX requests.
+- **Keep Posts Visible While Loading** - Keep the current posts on screen, dimmed, while filtering, sorting or searching loads new ones, instead of clearing the grid. Disabled by default.
 
 
 ### Using the Shortcode on a Page
@@ -1205,6 +1206,7 @@ This setup fetches **the 6 most recent posts**, ignores **sticky posts**, and ex
 - **loader_icon** *(string)* - name of the loader icon template, e.g., `'loader-icon'` (use the file name without the `.php` extension).
 - **infinite_scroll** *(int)* - enables or disables infinite scroll. When enabled, more posts will automatically load via AJAX as the user scrolls down the page.
 - **show_end_message** *(int)* - shows the "End of Posts" message once there are no more posts to load.
+- **keep_posts_while_loading** *(int)* - keeps the current posts on screen, dimmed, while filtering, sorting or searching loads new ones, instead of clearing the grid.
 - **ajax_initial_load** *(int)* - enables loading the initial set of posts via AJAX on page load. This feature ensures posts are up-to-date, especially in cases of caching issues.
 
 ### Example Configuration of $quick_ajax_attributes
